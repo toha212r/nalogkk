@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Налоговый калькулятор Кыргызстана - Рассчитайте налоги за 30 секунд">
+    <title>Налоговый Калькулятор Кыргызстана | Профессиональные услуги</title>
+    <!-- Bootstrap CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">💰</span>
+                <span>TaxCalc.kg</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active" data-section="home">Главная</a></li>
+                <li class="nav-item"><a href="#calculator" class="nav-link" data-section="calculator">Калькулятор</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link" data-section="services">Услуги</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link" data-section="about">О нас</a></li>
+                <li class="nav-item"><a href="#support" class="nav-link" data-section="support">Поддержка</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link" data-section="contact">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ГЛАВНАЯ СЕКЦИЯ -->
+    <section id="home" class="section hero-section active">
+        <div class="hero-content">
+            <h1 class="hero-title">Налоговый Калькулятор<br>Кыргызстана</h1>
+            <p class="hero-subtitle">Рассчитайте налоги за 30 секунд и оптимизируйте доход</p>
+            <button class="cta-button" onclick="navigateTo('calculator')">Рассчитать налог</button>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Клиентов</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">500M+</span>
+                    <span class="stat-label">Сом сэкономлено</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Поддержка</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card">
+                <div class="card-icon">📊</div>
+                <p>Быстрый расчёт</p>
+            </div>
+            <div class="floating-card delay-1">
+                <div class="card-icon">✅</div>
+                <p>Точно</p>
+            </div>
+            <div class="floating-card delay-2">
+                <div class="card-icon">🔒</div>
+                <p>Безопасно</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР СЕКЦИЯ -->
+    <section id="calculator" class="section calculator-section">
+        <div class="section-title">
+            <h2>Налоговый Калькулятор</h2>
+            <p>Введите ваши данные для расчёта</p>
+        </div>
+
+        <div class="calculator-container">
+            <form class="calculator-form">
+                <div class="form-group">
+                    <label for="income">Ежемесячный доход (сом)</label>
+                    <input 
+                        type="number" 
+                        id="income" 
+                        placeholder="Например: 50000" 
+                        min="0" 
+                        step="1000"
+                        value="50000"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="taxpayer-type">Тип налогоплательщика</label>
+                    <select id="taxpayer-type">
+                        <option value="individual">Физическое лицо (10%)</option>
+                        <option value="ip-patent">ИП (патент) - 5%</option>
+                        <option value="ip-unified">ИП (единый налог) - 6%</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="period">Период расчёта</label>
+                    <select id="period">
+                        <option value="month">Месяц</option>
+                        <option value="year">Год</option>
+                    </select>
+                </div>
+
+                <button type="button" class="submit-btn" onclick="calculateTax()">Рассчитать</button>
+            </form>
+
+            <div class="results-container">
+                <h3>Результаты расчёта</h3>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <span class="result-label">Валовый доход</span>
+                        <span class="result-value" id="gross-income">50 000</span>
+                        <span class="result-currency">сом</span>
+                    </div>
+                    <div class="result-card accent">
+                        <span class="result-label">Налог к уплате</span>
+                        <span class="result-value" id="tax-amount">5 000</span>
+                        <span class="result-currency">сом</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">Чистый доход</span>
+                        <span class="result-value" id="net-income">45 000</span>
+                        <span class="result-currency">сом</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">Налоговая нагрузка</span>
+                        <span class="result-value" id="tax-rate">10%</span>
+                        <span class="result-currency">от дохода</span>
+                    </div>
+                </div>
+
+                <div class="breakdown-chart">
+                    <div class="pie-chart-container">
+                        <div class="pie-chart">
+                            <div class="pie" id="pie" style="--percentage: 10%"></div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #1a5d3a;"></span>
+                                <span>Чистый доход</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #2ecc71;"></span>
+                                <span>Налог</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ СЕКЦИЯ -->
+    <section id="services" class="section services-section">
+        <div class="section-title">
+            <h2>Наши Услуги</h2>
+            <p>Профессиональные консультанты готовы помочь</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Карточка 1 -->
+            <div class="service-card" onclick="openSpecialist(0)">
+                <div class="specialist-avatar">А.О.</div>
+                <h3>Айгуль Осмонова</h3>
+                <p class="specialist-role">Главный бухгалтер</p>
+                <div class="specialist-info">
+                    <span class="info-badge">8 лет опыта</span>
+                    <span class="info-badge">15 000 сом/мес</span>
+                </div>
+                <button class="view-btn">Подробнее →</button>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="service-card" onclick="openSpecialist(1)">
+                <div class="specialist-avatar">Р.Т.</div>
+                <h3>Руслан Токтогулов</h3>
+                <p class="specialist-role">Налоговый консультант</p>
+                <div class="specialist-info">
+                    <span class="info-badge">5 лет опыта</span>
+                    <span class="info-badge">12 000 сом/мес</span>
+                </div>
+                <button class="view-btn">Подробнее →</button>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="service-card" onclick="openSpecialist(2)">
+                <div class="specialist-avatar">Э.Ж.</div>
+                <h3>Эльмира Жумабаева</h3>
+                <p class="specialist-role">Бухгалтер ИП</p>
+                <div class="specialist-info">
+                    <span class="info-badge">6 лет опыта</span>
+                    <span class="info-badge">10 000 сом/мес</span>
+                </div>
+                <button class="view-btn">Подробнее →</button>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="service-card" onclick="openSpecialist(3)">
+                <div class="specialist-avatar">М.А.</div>
+                <h3>Махаббат Абакова</h3>
+                <p class="specialist-role">Аудитор</p>
+                <div class="specialist-info">
+                    <span class="info-badge">10 лет опыта</span>
+                    <span class="info-badge">18 000 сом/мес</span>
+                </div>
+                <button class="view-btn">Подробнее →</button>
+            </div>
+
+            <!-- Карточка 5 -->
+            <div class="service-card" onclick="openSpecialist(4)">
+                <div class="specialist-avatar">Н.К.</div>
+                <h3>Нурзат Кадырбаев</h3>
+                <p class="specialist-role">Финансовый консультант</p>
+                <div class="specialist-info">
+                    <span class="info-badge">7 лет опыта</span>
+                    <span class="info-badge">14 000 сом/мес</span>
+                </div>
+                <button class="view-btn">Подробнее →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL ДЛЯ СПЕЦИАЛИСТОВ -->
+    <div id="specialist-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSpecialist()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-avatar" id="modal-avatar">А.О.</div>
+                <div class="modal-header-info">
+                    <h2 id="modal-name">Имя Фамилия</h2>
+                    <p id="modal-role">Должность</p>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Опыт работы</h3>
+                    <p id="modal-experience">Опыт</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Образование</h3>
+                    <p id="modal-education">Образование</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Специализация</h3>
+                    <ul id="modal-specialization"></ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Портфолио (компании)</h3>
+                    <div id="modal-portfolio" class="portfolio-list"></div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Услуги</h3>
+                    <div id="modal-services" class="services-list"></div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Контакты</h3>
+                    <div id="modal-contacts">
+                        <p>📧 <span id="modal-email">email@example.com</span></p>
+                        <p>📱 <span id="modal-phone">+996 (555) 123-45-67</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="hire-btn" onclick="hireSpecialist()">💼 Нанять специалиста</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- О НАС СЕКЦИЯ -->
+    <section id="about" class="section about-section">
+        <div class="section-title">
+            <h2>О Нас</h2>
+            <p>Ваш надёжный партнер в мире налогов</p>
+        </div>
+
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Почему нам доверяют?</h3>
+                <p>TaxCalc.kg — это платформа, созданная для предпринимателей и физических лиц Кыргызстана. Мы помогаем оптимизировать налоговую нагрузку и вести бухгалтерию без стресса.</p>
+                
+                <ul class="about-list">
+                    <li>✓ Точные расчёты по законодательству КР</li>
+                    <li>✓ Команда опытных консультантов</li>
+                    <li>✓ Конфиденциальность и безопасность данных</li>
+                    <li>✓ Поддержка на кыргызском языке 24/7</li>
+                    <li>✓ Интеграция со всеми налоговыми системами</li>
+                </ul>
+            </div>
+
+            <div class="about-stats-container">
+                <div class="about-stat">
+                    <div class="about-stat-number">5000+</div>
+                    <div class="about-stat-label">Довольных клиентов</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-number">12</div>
+                    <div class="about-stat-label">Лет на рынке</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-number">500M</div>
+                    <div class="about-stat-label">Сом сэкономлено клиентам</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-number">99.9%</div>
+                    <div class="about-stat-label">Точность расчётов</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-preview">
+            <h3>Наша команда</h3>
+            <p>15+ профессионалов с опытом от 5 до 15 лет</p>
+            <button class="cta-button" onclick="navigateTo('services')">Посмотреть команду →</button>
+        </div>
+    </section>
+
+    <!-- ТЕХПОДДЕРЖКА СЕКЦИЯ -->
+    <section id="support" class="section support-section">
+        <div class="section-title">
+            <h2>Техническая Поддержка</h2>
+            <p>Часто задаваемые вопросы</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(0)">
+                    <span>Как физическое лицо платит налоги в Кыргызстане?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Физические лица платят подоходный налог в размере 10% от заработной платы. Налог удерживается работодателем и перечисляется в бюджет государства. Самозанятые лица также платят этот налог при подаче декларации.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(1)">
+                    <span>В чём разница между ИП на патенте и единым налогом?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>ИП на патенте платит фиксированный процент от дохода (около 5%), подходит для малого бизнеса. Единый налог (6%) больше подходит для растущих компаний. Выбор зависит от размера дохода и вида деятельности.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(2)">
+                    <span>Как сэкономить на налогах легально?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Существует множество законных способов: использование налоговых вычетов, оптимизация формы ведения бизнеса, правильное планирование доходов. Проконсультируйтесь с нашими специалистами для разработки персональной стратегии.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(3)">
+                    <span>Какие штрафы за несвоевременную уплату налогов?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Штрафы начисляются на основе количества дней просрочки. Минимальный штраф составляет 5% от суммы налога, максимум может доходить до 40%. Дополнительно начисляются пени. Всегда лучше заплатить вовремя!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(4)">
+                    <span>Какие документы нужны для консультации?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Для первой консультации достаточно паспорта и информации о вашем доходе. Если вы ИП, принесите свидетельство о регистрации и последние налоговые декларации. Мы поможем вам разобраться во всём остальном.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(5)">
+                    <span>Можно ли уменьшить налоговую нагрузку для семьи?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Да! Существуют налоговые льготы для многодетных семей и некоторых категорий граждан. Также можно оптимизировать доход через благотворительные пожертвования. Свяжитесь с нами для расчёта вашего льготного статуса.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="support-cta">
+            <h3>Не нашли ответ?</h3>
+            <p>Напишите нам, и наша команда ответит в течение 2 часов</p>
+            <button class="cta-button" onclick="navigateTo('contact')">Задать вопрос →</button>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ СЕКЦИЯ -->
+    <section id="contact" class="section contact-section">
+        <div class="section-title">
+            <h2>Свяжитесь с Нами</h2>
+            <p>Мы готовы ответить на все ваши вопросы</p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="contact-name" 
+                        placeholder="Ваше имя" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        id="contact-email" 
+                        placeholder="Ваш email" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input 
+                        type="tel" 
+                        id="contact-phone" 
+                        placeholder="Номер телефона (опционально)"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <textarea 
+                        id="contact-message" 
+                        placeholder="Ваше сообщение..." 
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Отправить сообщение</button>
+            </form>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>Бишкек, пр. Чуй 123<br>Офис 5, этаж 2</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div>
+                        <h4>Телефон</h4>
+                        <p>+996 (555) 123-45-67<br>+996 (312) 987-65-43</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@taxcalc.kg<br>support@taxcalc.kg</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">🕐</span>
+                    <div>
+                        <h4>Время работы</h4>
+                        <p>Пн-Пт: 9:00 - 18:00<br>Сб-Вс: закрыто</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TaxCalc.kg</h4>
+                <p>Профессиональные налоговые услуги для всех</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <a href="#home" onclick="navigateTo('home')">Главная</a>
+                <a href="#calculator" onclick="navigateTo('calculator')">Калькулятор</a>
+                <a href="#services" onclick="navigateTo('services')">Услуги</a>
+                <a href="#about" onclick="navigateTo('about')">О нас</a>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>📞 +996 (555) 123-45-67</p>
+                <p>📧 info@taxcalc.kg</p>
+            </div>
+            <div class="footer-section">
+                <h4>Соцсети</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Telegram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TaxCalc.kg. Все права защищены. | Политика конфиденциальности</p>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="success-message" class="success-message">
+        <span>✓ Спасибо! Ваше сообщение отправлено</span>
+    </div>
+
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
